@@ -1,6 +1,15 @@
-# odin-core-template
+# odin-hashmap
 
-A brief description of what this script or algorithm does and its purpose.
+A HashMap implementation featuring hashing, collision handling, and dynamic
+bucket resizing. This project uses a hash function which efficiently distribute
+the data through the HashMap buckets making lookup as fast as possible.
+Furthermore, collisions are handled by making use of linked lists in each bucket
+since collisions can never be feasibly prevented so keys with the same bucket
+are just chained together in the same bucket so each unique data can be
+accessed. And this implementation also features dynamic storage resizing where
+the buckets would double in size whenever the load factor exeeds the default
+amount which makes the HashMap scale with the size of data and keep data
+distribution and lookup efficient.
 
 ## Built With
 
@@ -30,13 +39,13 @@ Ensure you have the following installed on your system:
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/tristanacosta1/odin-hashmap.git
 ```
 
 2. Enter the repository:
 
 ```bash
-cd <repository-name>
+cd odin-hashmap
 ```
 
 3. Install project dependencies:
