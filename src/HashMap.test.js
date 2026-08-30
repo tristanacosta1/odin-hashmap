@@ -26,5 +26,11 @@ describe("HashMap", () => {
                 expect(() => hashMap.hash("")).toThrow("Key must be a non-empty string.");
             });
         });
+        describe("Valid Inputs", () => {
+            test("generates expected hash codes for given strings", () => {
+                expect(hashMap.hash("foo")).toBe(6);
+                expect(hashMap.hash("bar")).toBe(3);
+            });
+        });
     });
 });
