@@ -46,9 +46,16 @@ describe("HashMap", () => {
             test("throws an error for undefined values", () => {
                 expect(() => hashMap.set("foo")).toThrow("Value cannot be undefined.");
             });
+        });
+        describe("Valid Inputs", () => {
             test("creates a new key-value pair", () => {
                 hashMap.set("foo", "bar");
                 expect(hashMap.get("foo")).toBe("bar");
+            });
+            test("overwrites value if key exists", () => {
+                hashMap.set("foo", "bar");
+                hashMap.set("foo", "foo");
+                expect(hashMap.get("foo")).toBe("foo");
             });
         });
     });
