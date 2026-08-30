@@ -1,3 +1,5 @@
+import Node from "./Node.js";
+
 export default class HashMap {
     #capacity = 16;
     #buckets = [this.#capacity];
@@ -20,6 +22,20 @@ export default class HashMap {
     set(key, value) {
         if (value === undefined) {
             throw new Error("Value cannot be undefined.");
+        }
+        const bucket = this.hash(key);
+        const newNode = new Node(key, value);
+        newNode.next = this.#buckets[bucket];
+        this.#buckets[bucket] = newNode;
+    }
+    get(key) {
+        const bucket = this.hash(key);
+        let curr = this.#buckets[bucket];
+        while (curr) {
+            if (curr.key === key) {
+                return curr.value;
+            }
+            curr = curr.next;
         }
     }
 }

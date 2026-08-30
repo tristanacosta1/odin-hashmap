@@ -46,6 +46,10 @@ describe("HashMap", () => {
             test("throws an error for undefined values", () => {
                 expect(() => hashMap.set("foo")).toThrow("Value cannot be undefined.");
             });
+            test("creates a new key-value pair", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.get("foo")).toBe("bar");
+            });
         });
     });
 });
