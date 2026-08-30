@@ -35,6 +35,9 @@ describe("HashMap", () => {
                 expect(hashMap.hash("foo")).toBe(6);
                 expect(hashMap.hash("foo")).toBe(6);
             });
+            test("returns different hash codes for anagrams", () => {
+                expect(hashMap.hash("foobar")).not.toBe(hashMap.hash("barfoo"));
+            });
         });
     });
 });
