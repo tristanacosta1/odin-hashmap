@@ -50,4 +50,23 @@ export default class HashMap {
         }
         return false;
     }
+    remove(key) {
+        const bucket = this.hash(key);
+        let curr = this.#buckets[bucket];
+        let prev;
+
+        while (curr) {
+            if (curr.key === key) {
+                if (!prev) {
+                    this.#buckets[bucket] = curr.next;
+                } else {
+                    prev.next = curr.next;
+                }
+                return true;
+            }
+            prev = curr;
+            curr = curr.next;
+        }
+        return false;
+    }
 }

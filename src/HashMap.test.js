@@ -85,4 +85,14 @@ describe("HashMap", () => {
             });
         });
     });
+
+    describe("remove(key)", () => {
+        describe("Valid Inputs", () => {
+            test("returns true and removes entry if key exists", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.remove("foo")).toBe(true);
+                expect(hashMap.has("foo")).toBe(false);
+            });
+        });
+    });
 });
