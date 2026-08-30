@@ -31,6 +31,10 @@ describe("HashMap", () => {
                 expect(hashMap.hash("foo")).toBe(6);
                 expect(hashMap.hash("bar")).toBe(3);
             });
+            test("returns the same hash codes for the same strings", () => {
+                expect(hashMap.hash("foo")).toBe(6);
+                expect(hashMap.hash("foo")).toBe(6);
+            });
         });
     });
 });
