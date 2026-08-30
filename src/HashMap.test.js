@@ -52,4 +52,13 @@ describe("HashMap", () => {
             });
         });
     });
+
+    describe("get(key)", () => {
+        describe("Valid Inputs", () => {
+            test("returns null if key does not match", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.get("bar")).toBeNull();
+            });
+        });
+    });
 });
