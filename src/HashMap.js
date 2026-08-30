@@ -8,5 +8,8 @@ export default class HashMap {
         if (typeof key !== "string") {
             throw new Error("Key must be a string.");
         }
+        if (key === "") {
+            throw new Error("Key can't be an empty string.");
+        }
     }
 }

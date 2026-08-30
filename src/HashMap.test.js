@@ -22,6 +22,9 @@ describe("HashMap", () => {
                 expect(() => hashMap.hash(42)).toThrow("Key must be a string.");
                 expect(() => hashMap.hash(null)).toThrow("Key must be a string.");
             });
+            test("throws an error for empty strings", () => {
+                expect(() => hashMap.hash("")).toThrow("Key can't be an empty string.");
+            });
         });
     });
 });
