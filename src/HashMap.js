@@ -48,5 +48,6 @@ export default class HashMap {
             }
             curr = curr.next;
         }
+        return false;
     }
 }

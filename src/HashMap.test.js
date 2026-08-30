@@ -79,6 +79,10 @@ describe("HashMap", () => {
                 hashMap.set("foo", "bar");
                 expect(hashMap.has("foo")).toBe(true);
             });
+            test("returns false if key does not exist", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.has("bar")).toBe(false);
+            });
         });
     });
 });
