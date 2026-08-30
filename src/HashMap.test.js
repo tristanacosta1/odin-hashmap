@@ -72,4 +72,13 @@ describe("HashMap", () => {
             });
         });
     });
+
+    describe("has(key)", () => {
+        describe("Valid Inputs", () => {
+            test("returns true if key exists", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.has("foo")).toBe(true);
+            });
+        });
+    });
 });

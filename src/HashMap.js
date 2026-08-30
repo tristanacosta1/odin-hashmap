@@ -39,4 +39,14 @@ export default class HashMap {
         }
         return null;
     }
+    has(key) {
+        const bucket = this.hash(key);
+        let curr = this.#buckets[bucket];
+        while (curr) {
+            if (curr.key === key) {
+                return true;
+            }
+            curr = curr.next;
+        }
+    }
 }
