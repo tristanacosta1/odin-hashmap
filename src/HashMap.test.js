@@ -40,4 +40,12 @@ describe("HashMap", () => {
             });
         });
     });
+
+    describe("set(key, value)", () => {
+        describe("Error Handling", () => {
+            test("throws an error for undefined values", () => {
+                expect(() => hashMap.set("foo")).toThrow("Value cannot be undefined.");
+            });
+        });
+    });
 });

@@ -17,4 +17,9 @@ export default class HashMap {
 
         return hashCode;
     }
+    set(key, value) {
+        if (value === undefined) {
+            throw new Error("Value cannot be undefined.");
+        }
+    }
 }
