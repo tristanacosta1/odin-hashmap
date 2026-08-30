@@ -80,8 +80,7 @@ describe("HashMap", () => {
                 expect(hashMap.has("foo")).toBe(true);
             });
             test("returns false if key does not exist", () => {
-                hashMap.set("foo", "bar");
-                expect(hashMap.has("bar")).toBe(false);
+                expect(hashMap.has("foo")).toBe(false);
             });
         });
     });
@@ -92,6 +91,9 @@ describe("HashMap", () => {
                 hashMap.set("foo", "bar");
                 expect(hashMap.remove("foo")).toBe(true);
                 expect(hashMap.has("foo")).toBe(false);
+            });
+            test("returns false if key does not exist", () => {
+                expect(hashMap.remove("foo")).toBe(false);
             });
         });
     });
