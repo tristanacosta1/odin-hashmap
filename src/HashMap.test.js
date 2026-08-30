@@ -16,14 +16,14 @@ describe("HashMap", () => {
     describe("hash(key)", () => {
         describe("Error Handling", () => {
             test("throws an error if no arguments are provided", () => {
-                expect(() => hashMap.hash()).toThrow("Key must be a string.");
+                expect(() => hashMap.hash()).toThrow("Key must be a non-empty string.");
             });
             test("throws an error for non-string arguments", () => {
-                expect(() => hashMap.hash(42)).toThrow("Key must be a string.");
-                expect(() => hashMap.hash(null)).toThrow("Key must be a string.");
+                expect(() => hashMap.hash(42)).toThrow("Key must be a non-empty string.");
+                expect(() => hashMap.hash(null)).toThrow("Key must be a non-empty string.");
             });
             test("throws an error for empty strings", () => {
-                expect(() => hashMap.hash("")).toThrow("Key can't be an empty string.");
+                expect(() => hashMap.hash("")).toThrow("Key must be a non-empty string.");
             });
         });
     });

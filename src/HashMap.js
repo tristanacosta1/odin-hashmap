@@ -5,11 +5,8 @@ export default class HashMap {
     #loadFactor = 0.75;
 
     hash(key) {
-        if (typeof key !== "string") {
-            throw new Error("Key must be a string.");
-        }
-        if (key === "") {
-            throw new Error("Key can't be an empty string.");
+        if (typeof key !== "string" || key === "") {
+            throw new Error("Key must be a non-empty string.");
         }
     }
 }
