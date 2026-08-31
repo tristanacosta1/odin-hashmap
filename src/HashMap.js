@@ -112,4 +112,9 @@ export default class HashMap {
         });
         return valuesArr;
     }
+    entries() {
+        if (!this.#keyCounter) {
+            return [];
+        }
+    }
 }
