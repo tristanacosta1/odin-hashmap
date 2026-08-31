@@ -178,6 +178,10 @@ describe("HashMap", () => {
             hashMap.grow();
             expect(hashMap.getCapacity()).toBe(initialCap * 2);
         });
+        test("uses new capacity as new buckets size", () => {
+            hashMap.grow();
+            expect(hashMap.getBuckets()).toBe(hashMap.getCapacity());
+        });
     });
 
     describe("getCapacity()", () => {

@@ -127,8 +127,12 @@ export default class HashMap {
     }
     grow() {
         this.#capacity = this.#capacity * 2;
+        this.#buckets = new Array(this.#capacity);
     }
     getCapacity() {
         return this.#capacity;
+    }
+    getBuckets() {
+        return this.#buckets.length;
     }
 }
