@@ -97,4 +97,10 @@ describe("HashMap", () => {
             });
         });
     });
+
+    describe("length()", () => {
+        test("returns 0 if the hashmap has no entries", () => {
+            expect(hashMap.length()).toBe(0);
+        });
+    });
 });
