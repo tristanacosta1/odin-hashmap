@@ -2,7 +2,7 @@ import Node from "./Node.js";
 
 export default class HashMap {
     #capacity = 16;
-    #buckets = [this.#capacity];
+    #buckets = new Array(this.#capacity).fill(null);
     #keyCounter = 0;
     #loadFactor = 0.75;
 
