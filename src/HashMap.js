@@ -27,6 +27,7 @@ export default class HashMap {
         const newNode = new Node(key, value);
         newNode.next = this.#buckets[bucket];
         this.#buckets[bucket] = newNode;
+        this.#keyCounter++;
     }
     get(key) {
         const bucket = this.hash(key);

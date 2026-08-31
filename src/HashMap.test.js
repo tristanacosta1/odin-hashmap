@@ -57,6 +57,10 @@ describe("HashMap", () => {
                 hashMap.set("foo", "foo");
                 expect(hashMap.get("foo")).toBe("foo");
             });
+            test("increments keyCounter if entry added", () => {
+                hashMap.set("foo", "bar");
+                expect(hashMap.length()).toBe(1);
+            });
         });
     });
 
