@@ -8,7 +8,7 @@ describe("HashMap", () => {
     });
 
     describe("Initialization", () => {
-        test("new HashMap instantiates successfully", () => {
+        test("new hash map instantiates successfully", () => {
             expect(hashMap).toBeInstanceOf(HashMap);
         });
     });
@@ -111,7 +111,7 @@ describe("HashMap", () => {
     });
 
     describe("length()", () => {
-        test("returns 0 if the hashmap has no entries", () => {
+        test("returns 0 if the hash map has no entries", () => {
             expect(hashMap.length()).toBe(0);
         });
     });
@@ -124,6 +124,12 @@ describe("HashMap", () => {
             expect(hashMap.has("foo")).toBe(false);
             expect(hashMap.has("bar")).toBe(false);
             expect(hashMap.length()).toBe(0);
+        });
+    });
+
+    describe("keys()", () => {
+        test("returns an empty array on an empty hash map", () => {
+            expect(hashMap.keys()).toStrictEqual([]);
         });
     });
 });

@@ -86,4 +86,9 @@ export default class HashMap {
         this.#buckets = [this.#capacity];
         this.#keyCounter = 0;
     }
+    keys() {
+        if (!this.#keyCounter) {
+            return [];
+        }
+    }
 }
