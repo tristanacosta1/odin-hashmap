@@ -125,4 +125,10 @@ export default class HashMap {
         });
         return entriesArr;
     }
+    grow() {
+        this.#capacity = this.#capacity * 2;
+    }
+    getCapacity() {
+        return this.#capacity;
+    }
 }

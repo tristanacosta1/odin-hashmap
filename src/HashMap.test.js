@@ -171,4 +171,12 @@ describe("HashMap", () => {
             );
         });
     });
+
+    describe("grow()", () => {
+        test("doubles capacity upon trigger", () => {
+            const initialCap = hashMap.getCapacity();
+            hashMap.grow();
+            expect(hashMap.getCapacity()).toBe(initialCap * 2);
+        });
+    });
 });
