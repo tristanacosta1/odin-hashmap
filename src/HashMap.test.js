@@ -63,6 +63,15 @@ describe("HashMap", () => {
                 hashMap.set("foo", "bar");
                 expect(hashMap.length()).toBe(1);
             });
+            test("triggers grow method if load factor is exceeded", () => {
+                const initialCap = hashMap.getCapacity();
+                const totalEntries = 13;
+                for (let i = 0; i < totalEntries; i++) {
+                    hashMap.set(`key-${i}`, `value-${i}`);
+                }
+
+                expect(hashMap.getCapacity()).toBe(initialCap * 2);
+            });
         });
     });
 

@@ -36,6 +36,9 @@ export default class HashMap {
         newNode.next = this.#buckets[bucket];
         this.#buckets[bucket] = newNode;
         this.#keyCounter++;
+        if (this.#keyCounter / this.#capacity > this.#loadFactor) {
+            this.grow();
+        }
     }
     get(key) {
         const bucket = this.hash(key);
@@ -129,6 +132,7 @@ export default class HashMap {
         this.#capacity = this.#capacity * 2;
         const entriesArr = this.entries();
         this.#buckets = new Array(this.#capacity);
+        this.#keyCounter = 0;
         entriesArr.forEach((el) => {
             this.set(el[0], el[1]);
         });
