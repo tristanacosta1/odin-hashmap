@@ -101,6 +101,12 @@ describe("HashMap", () => {
             test("returns false if key does not exist", () => {
                 expect(hashMap.remove("foo")).toBe(false);
             });
+            test("decrements keyCounter when removing entries", () => {
+                hashMap.set("foo", "bar");
+                hashMap.set("bar", "foo");
+                hashMap.remove("bar");
+                expect(hashMap.length()).toBe(1);
+            });
         });
     });
 

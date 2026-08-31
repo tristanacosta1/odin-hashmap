@@ -71,6 +71,7 @@ export default class HashMap {
                 } else {
                     prev.next = curr.next;
                 }
+                this.#keyCounter--;
                 return true;
             }
             prev = curr;
