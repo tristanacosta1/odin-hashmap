@@ -109,4 +109,15 @@ describe("HashMap", () => {
             expect(hashMap.length()).toBe(0);
         });
     });
+
+    describe("clear()", () => {
+        test("removes all entries in hashmap", () => {
+            hashMap.set("foo", "bar");
+            hashMap.set("bar", "foo");
+            hashMap.clear();
+            expect(hashMap.has("foo")).toBe(false);
+            expect(hashMap.has("bar")).toBe(false);
+            expect(hashMap.length()).toBe(0);
+        });
+    });
 });
