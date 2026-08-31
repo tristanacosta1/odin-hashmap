@@ -99,4 +99,9 @@ export default class HashMap {
         });
         return keysArr;
     }
+    values() {
+        if (!this.#keyCounter) {
+            return [];
+        }
+    }
 }

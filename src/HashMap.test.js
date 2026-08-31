@@ -139,4 +139,10 @@ describe("HashMap", () => {
             expect(hashMap.keys()).toEqual(expect.arrayContaining(["foo", "bar", "foobar"]));
         });
     });
+
+    describe("values()", () => {
+        test("returns an empty array on an empty hash map", () => {
+            expect(hashMap.values()).toStrictEqual([]);
+        });
+    });
 });
