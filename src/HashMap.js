@@ -103,5 +103,13 @@ export default class HashMap {
         if (!this.#keyCounter) {
             return [];
         }
+        const valuesArr = [];
+        this.#buckets.forEach((el) => {
+            while (el) {
+                valuesArr.push(el.value);
+                el = el.next;
+            }
+        });
+        return valuesArr;
     }
 }
