@@ -179,4 +179,10 @@ describe("HashMap", () => {
             expect(hashMap.getCapacity()).toBe(initialCap * 2);
         });
     });
+
+    describe("getCapacity()", () => {
+        test("returns the capacity of the hash map", () => {
+            expect(hashMap.getCapacity()).toBe(16);
+        });
+    });
 });
