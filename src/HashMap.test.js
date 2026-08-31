@@ -157,5 +157,18 @@ describe("HashMap", () => {
         test("returns an empty array on an empty hash map", () => {
             expect(hashMap.entries()).toStrictEqual([]);
         });
+        test("returns an array of the entries on a non-empty hash map", () => {
+            hashMap.set("foo", "bar");
+            hashMap.set("bar", "foo");
+            hashMap.set("foobar", "barfoo");
+            expect(hashMap.length()).toBe(3);
+            expect(hashMap.entries()).toEqual(
+                expect.arrayContaining([
+                    ["foo", "bar"],
+                    ["bar", "foo"],
+                    ["foobar", "barfoo"],
+                ])
+            );
+        });
     });
 });
