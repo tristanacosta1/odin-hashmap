@@ -54,8 +54,10 @@ describe("HashMap", () => {
             });
             test("overwrites value if key exists", () => {
                 hashMap.set("foo", "bar");
+                expect(hashMap.get("foo")).toBe("bar");
                 hashMap.set("foo", "foo");
                 expect(hashMap.get("foo")).toBe("foo");
+                expect(hashMap.length()).toBe(1);
             });
             test("increments keyCounter if entry added", () => {
                 hashMap.set("foo", "bar");

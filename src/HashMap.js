@@ -24,6 +24,14 @@ export default class HashMap {
             throw new Error("Value cannot be undefined.");
         }
         const bucket = this.hash(key);
+        let curr = this.#buckets[bucket];
+        while (curr) {
+            if (curr.key === key) {
+                curr.value = value;
+                return;
+            }
+            curr = curr.next;
+        }
         const newNode = new Node(key, value);
         newNode.next = this.#buckets[bucket];
         this.#buckets[bucket] = newNode;
