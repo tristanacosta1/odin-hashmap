@@ -189,4 +189,10 @@ describe("HashMap", () => {
             expect(hashMap.getCapacity()).toBe(16);
         });
     });
+
+    describe("getBuckets()", () => {
+        test("returns the buckets size of the hash map", () => {
+            expect(hashMap.getBuckets()).toBe(16);
+        });
+    });
 });
