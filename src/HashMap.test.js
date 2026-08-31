@@ -131,5 +131,12 @@ describe("HashMap", () => {
         test("returns an empty array on an empty hash map", () => {
             expect(hashMap.keys()).toStrictEqual([]);
         });
+        test("returns an array of the keys on a non-empty hash map", () => {
+            hashMap.set("foo", "bar");
+            hashMap.set("bar", "foo");
+            hashMap.set("foobar", "barfoo");
+            expect(hashMap.length()).toBe(3);
+            expect(hashMap.keys()).toEqual(expect.arrayContaining(["foo", "bar", "foobar"]));
+        });
     });
 });
