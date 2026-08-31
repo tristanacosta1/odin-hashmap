@@ -127,7 +127,11 @@ export default class HashMap {
     }
     grow() {
         this.#capacity = this.#capacity * 2;
+        const entriesArr = this.entries();
         this.#buckets = new Array(this.#capacity);
+        entriesArr.forEach((el) => {
+            this.set(el[0], el[1]);
+        });
     }
     getCapacity() {
         return this.#capacity;

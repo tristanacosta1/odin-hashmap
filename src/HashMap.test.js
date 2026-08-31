@@ -182,6 +182,15 @@ describe("HashMap", () => {
             hashMap.grow();
             expect(hashMap.getBuckets()).toBe(hashMap.getCapacity());
         });
+        test("retains existing entries upon growing", () => {
+            hashMap.set("foo", "bar");
+            hashMap.set("bar", "foo");
+            hashMap.grow();
+            expect(hashMap.get("foo")).toBe("bar");
+            expect(hashMap.has("foo")).toBe(true);
+            expect(hashMap.get("bar")).toBe("foo");
+            expect(hashMap.has("bar")).toBe(true);
+        });
     });
 
     describe("getCapacity()", () => {
